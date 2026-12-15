@@ -8,3 +8,7 @@ Helene/1.1.0
 Helene/7.36.1
 Helene/desktop.ini
 
+Nico/results/checkpoint_140/model.safetensors
+Nico/results/checkpoint_140/optimizer.pt
+Nico/results/checkpoint_420/model.safetensors
+Nico/results/checkpoint_420/optimizer.pt
