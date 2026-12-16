@@ -68,6 +68,13 @@ print(msg.head())
 # Compter le nombre de messages spam et ham
 print(msg['v1'].value_counts())
 msg = msg.rename(columns={"v1": "label", "v2": "text"})
+
+# Vérification des valeurs manquantes
+print(msg.isnull().sum())
+
+# Verification des doublons
+print(msg.duplicated().sum())
+
 # Load the English NLP model and define stop words
 nlp = en_core_web_sm.load()
 stop_words = nlp.Defaults.stop_words
@@ -310,8 +317,8 @@ for nom_metrique, valeur in resultats_test.items():
 # SAUVEGARDE DU MODÈLE ET DU TOKENIZER
 # ============================================================
 
+trainer.save_metrics("test", resultats_test)
 trainer.save_model(MODEL_DIR)
-
 tokenizer.save_pretrained(MODEL_DIR)
 
 pd.DataFrame({
