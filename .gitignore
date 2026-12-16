@@ -7,6 +7,12 @@ Helene/template/
 Helene/1.1.0
 Helene/7.36.1
 Helene/desktop.ini
+Helene/results/checkpoint_140/model.safetensors
+Helene/results/checkpoint_140/optimizer.pt
+Helene/results/checkpoint_420/model.safetensors
+Helene/results/checkpoint_420/optimizer.pt
+Helene/results/checkpoint_700/model.safetensors
+Helene/results/checkpoint_700/optimizer.pt
 
 Nico/results/checkpoint_140/model.safetensors
 Nico/results/checkpoint_140/optimizer.pt
