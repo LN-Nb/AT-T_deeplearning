@@ -1,6 +1,6 @@
 {
   "best_global_step": 260,
-  "best_metric": 0.9612403100775194,
+  "best_metric": 0.96875,
   "best_model_checkpoint": "results\\checkpoint-260",
   "epoch": 2.0,
   "eval_steps": 500,
@@ -11,40 +11,40 @@
   "log_history": [
     {
       "epoch": 0.7722007722007722,
-      "grad_norm": 6.304439544677734,
+      "grad_norm": 0.05406661331653595,
       "learning_rate": 1.903846153846154e-05,
-      "loss": 0.7000442504882812,
+      "loss": 0.09548467636108399,
       "step": 100
     },
     {
       "epoch": 1.0,
-      "eval_accuracy": 0.9845261121856866,
-      "eval_f1_spam": 0.9393939393939394,
-      "eval_loss": 0.040332064032554626,
-      "eval_precision_spam": 0.9253731343283582,
-      "eval_recall_spam": 0.9538461538461539,
-      "eval_runtime": 6.0812,
-      "eval_samples_per_second": 85.016,
-      "eval_steps_per_second": 5.427,
+      "eval_accuracy": 0.988394584139265,
+      "eval_f1_spam": 0.953125,
+      "eval_loss": 0.04148971661925316,
+      "eval_precision_spam": 0.9682539682539683,
+      "eval_recall_spam": 0.9384615384615385,
+      "eval_runtime": 5.2379,
+      "eval_samples_per_second": 98.704,
+      "eval_steps_per_second": 6.3,
       "step": 130
     },
     {
       "epoch": 1.5405405405405406,
-      "grad_norm": 2.860250473022461,
+      "grad_norm": 2.7694404125213623,
       "learning_rate": 1.949593962334564e-05,
-      "loss": 0.11563390731811524,
+      "loss": 0.0607121753692627,
       "step": 200
     },
     {
       "epoch": 2.0,
-      "eval_accuracy": 0.9903288201160542,
-      "eval_f1_spam": 0.9612403100775194,
-      "eval_loss": 0.042894478887319565,
-      "eval_precision_spam": 0.96875,
+      "eval_accuracy": 0.9922630560928434,
+      "eval_f1_spam": 0.96875,
+      "eval_loss": 0.0328638069331646,
+      "eval_precision_spam": 0.9841269841269841,
       "eval_recall_spam": 0.9538461538461539,
-      "eval_runtime": 5.5003,
-      "eval_samples_per_second": 93.995,
-      "eval_steps_per_second": 6.0,
+      "eval_runtime": 5.331,
+      "eval_samples_per_second": 96.98,
+      "eval_steps_per_second": 6.19,
       "step": 260
     }
   ],
@@ -74,7 +74,7 @@
       "attributes": {}
     }
   },
-  "total_flos": 74954379840384.0,
+  "total_flos": 83802068358768.0,
   "train_batch_size": 16,
   "trial_name": null,
   "trial_params": null
