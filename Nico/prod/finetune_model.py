@@ -58,16 +58,29 @@ pd.set_option('display.max_colwidth', None)
 pd.set_option('display.max_rows', None)
 data.head(1)
 ## I.b Prétraitement du dataset
-# Filtrer les messages uniques
-msg = data[data.iloc[:, 2:].isna().any(axis=1)]
+
+duplicate = data[data["v2"].duplicated(keep=False)].sort_values("v2")
+
+# drop columns with answers
+data = data.loc[:, ~data.columns.str.contains('^Unnamed')]
+data.head(1)
+
+before = data.shape[0]
+print(before)
+data = data.drop_duplicates()
+data.head(1)
+after = data.shape[0]
+print(after)
+print("Lignes supprimées :", before - after)
 
 # Taking only label and sms
-msg = msg[['v1', 'v2']]
-print(msg.head())
+msg = data[['v1', 'v2']]
+print(msg.head(1))
 
 # Compter le nombre de messages spam et ham
 print(msg['v1'].value_counts())
 msg = msg.rename(columns={"v1": "label", "v2": "text"})
+msg["text_raw"] = msg["text"]
 
 # Vérification des valeurs manquantes
 print(msg.isnull().sum())
@@ -78,6 +91,7 @@ print(msg.duplicated().sum())
 # Load the English NLP model and define stop words
 nlp = en_core_web_sm.load()
 stop_words = nlp.Defaults.stop_words
+
 # Remove all non alpha numeric characters except whitespaces
 msg['text'] = msg['text'] .apply(lambda x:''.join(ch for ch in x if ch.isalnum() or ch== " "))
 
@@ -171,6 +185,14 @@ val_test = splits["test"].train_test_split(
 )
 train, validation, test = splits["train"], val_test["train"], val_test["test"]
 print(label_names)
+
+# export csv
+test_raw = test.to_pandas()[["label", "text_raw"]].rename(
+    columns={"text_raw": "text"}
+)
+print(test_raw.shape)
+test_raw.to_csv("test_split_raw.csv", index=False)
+print("CSV exporté avec succès.")
 
 ### II.c Tokenization
 def tokenize_function(batch):
@@ -331,4 +353,7 @@ pd.DataFrame({
 )
 
 print()
+print("Checkpoint retenu :", trainer.state.best_model_checkpoint)
+print("F1 validation :", trainer.state.best_metric)
+print("Résultats sur le test set :", resultats_test)
 print(f"Modèle sauvegardé dans : {MODEL_DIR}")
